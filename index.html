@@ -1,726 +1,122 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080D18">
-  <meta name="description" content="Hemanth B — Computer Science and Engineering graduate focused on data analytics, machine learning, and full-stack application development.">
-  <title>HEMANTH B | Computer Science & Engineering Portfolio</title>
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              500: '#22D3EE',
-              600: '#8B5CF6'
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <style>
-    html { scroll-behavior: smooth; }
-    body { transition: background-color .3s, color .3s; }
-    .project-card {
-      transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 25px -5px rgba(34, 211, 238, 0.16), 0 8px 10px -6px rgba(139, 92, 246, 0.12);
-    }
-    .skill-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #e2e8f0;
-      transition: all 0.2s;
-    }
-    .dark .skill-tag {
-      background: #151F33;
-      color: #A7B4C8;
-      border-color: #29364F;
-    }
-    .skill-tag:hover {
-      border-color: #22D3EE;
-      color: #22D3EE;
-    }
-    .glass-nav {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .modal-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .modal-scroll::-webkit-scrollbar-thumb {
-      background-color: #22D3EE;
-      border-radius: 10px;
-    }
-
-    :root {
-      color-scheme: light;
-      --aurora-bg: #080D18;
-      --aurora-surface: #0D1424;
-      --aurora-card: #151F33;
-      --aurora-border: #29364F;
-      --aurora-cyan: #22D3EE;
-      --aurora-violet: #8B5CF6;
-      --aurora-text: #F1F5F9;
-      --aurora-muted: #A7B4C8;
-    }
-    html { scroll-padding-top: 5.5rem; }
-    body {
-      background-image:
-        radial-gradient(ellipse at 12% 8%, rgba(34,211,238,.09), transparent 34rem),
-        radial-gradient(ellipse at 88% 24%, rgba(139,92,246,.10), transparent 36rem);
-      background-attachment: fixed;
-    }
-    ::selection { background: rgba(34,211,238,.28); color: #fff; }
-    a, button { -webkit-tap-highlight-color: transparent; }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--aurora-cyan);
-      outline-offset: 4px;
-    }
-    nav {
-      box-shadow: 0 10px 35px rgba(0,0,0,.14);
-      border-color: rgba(41,54,79,.72) !important;
-    }
-    section { position: relative; }
-    section[id] { scroll-margin-top: 5.5rem; }
-    section h2 { letter-spacing: -.035em; }
-    section[id] > div > p:first-child {
-      text-shadow: 0 0 24px rgba(34,211,238,.14);
-    }
-    .project-card, #about .md\\:col-span-5 > div,
-    #education .space-y-6 > div, #skills .grid > div {
-      box-shadow: 0 12px 35px rgba(0,0,0,.10);
-      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
-    }
-    .project-card:hover, #education .space-y-6 > div:hover,
-    #skills .grid > div:hover, #about .md\\:col-span-5 > div:hover {
-      transform: translateY(-5px);
-      border-color: rgba(34,211,238,.55) !important;
-      box-shadow: 0 22px 48px rgba(0,0,0,.24), 0 0 24px rgba(34,211,238,.07);
-    }
-    .skill-tag {
-      border-radius: 999px;
-      padding: 7px 13px;
-      letter-spacing: .01em;
-    }
-    .dark .skill-tag {
-      background: rgba(21,31,51,.88);
-      border-color: rgba(41,54,79,.9);
-    }
-    .skill-tag:hover {
-      background: rgba(34,211,238,.10);
-    }
-    .project-card button, #contact button {
-      box-shadow: 0 8px 22px rgba(139,92,246,.12);
-    }
-    .project-card button:hover, #contact button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(139,92,246,.24);
-    }
-    #contact {
-      background-image: radial-gradient(ellipse at 50% 100%, rgba(139,92,246,.10), transparent 60%);
-    }
-    #modal > div {
-      box-shadow: 0 30px 90px rgba(0,0,0,.5);
-    }
-    .aurora-orb {
-      position: absolute; width: 18rem; height: 18rem; border-radius: 50%;
-      filter: blur(90px); opacity: .12; pointer-events: none; z-index: -1;
-      background: var(--aurora-cyan);
-    }
-    .aurora-orb.violet { background: var(--aurora-violet); }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-    }
-
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a101c">
+  <meta name="description" content="Hemanth B — Computer Science and Engineering portfolio covering full-stack development, backend engineering, AI/ML, data analytics and data science.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hemanth B | Software Developer, Full-Stack, AI/ML & Data Science">
+  <meta property="og:description" content="Explore Hemanth B’s full-stack development, AI/ML, data analytics and data science projects, technical skills and research.">
+  <meta property="og:url" content="https://hemanthbportfolio.vercel.app/">
+  <meta property="og:image" content="https://hemanthbportfolio.vercel.app/pic.jpeg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Hemanth B | Software Developer, Full-Stack, AI/ML & Data Science">
+  <meta name="twitter:description" content="Full-stack development, AI/ML, data analytics, data science and research.">
+  <meta name="twitter:image" content="https://hemanthbportfolio.vercel.app/pic.jpeg">
+  <link rel="canonical" href="https://hemanthbportfolio.vercel.app/">
+  <link rel="icon" href="assets/favicon.ico?v=6" sizes="any">
+  <link rel="stylesheet" href="assets/styles.css?v=6">
+  <script>try{const t=localStorage.getItem('hb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script src="assets/main.js?v=6" defer></script>
+  <title>Hemanth B | Software Developer, Full-Stack, AI/ML & Data Science</title>
 </head>
-
-<body class="bg-gray-50 text-gray-900 dark:bg-[#080D18] dark:text-[#F1F5F9] font-sans selection:bg-[#22D3EE] selection:text-white">
-
-  <!-- Navigation Bar -->
-  <nav class="fixed top-0 left-0 w-full z-40 bg-white/80 dark:bg-[#0D1424]/80 glass-nav border-b border-gray-200 dark:border-[#29364F]">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="text-xl font-extrabold tracking-wider text-gray-900 dark:text-[#F1F5F9]">
-        HEMANTH <span class="text-[#22D3EE]">B</span>
-      </a>
-
-      <button id="mobile-menu-toggle" class="md:hidden p-2.5 rounded-xl bg-gray-100 dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F]" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">
-        <i data-lucide="menu" class="w-5 h-5"></i>
-      </button>
-      <div class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide uppercase text-gray-600 dark:text-[#A7B4C8]">
-        <a href="#about" class="hover:text-[#22D3EE] transition-colors">About</a>
-        <a href="#education" class="hover:text-[#22D3EE] transition-colors">Education</a>
-        <a href="#skills" class="hover:text-[#22D3EE] transition-colors">Skills</a>
-        <a href="#projects" class="hover:text-[#22D3EE] transition-colors">Projects</a>
-        <a href="Hemanth_B_Resume_Standard.pdf" target="_blank" download class="hover:text-[#22D3EE] transition-colors flex items-center gap-1.5 text-[#22D3EE] font-bold">
-          <i data-lucide="file-text" class="w-4 h-4"></i> Resume
-        </a>
-        <a href="#contact" class="hover:text-[#22D3EE] transition-colors">Contact</a>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <button id="theme-toggle" class="p-2.5 rounded-xl bg-gray-100 dark:bg-[#151F33] border border-transparent dark:border-[#29364F] hover:ring-2 ring-[#22D3EE] transition-all" aria-label="Toggle Theme">
-          <i data-lucide="sun" class="hidden dark:block w-5 h-5 text-amber-400"></i>
-          <i data-lucide="moon" class="block dark:hidden w-5 h-5 text-gray-600"></i>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden absolute top-16 left-0 w-full px-6 py-4 bg-white/95 dark:bg-[#0D1424]/95 backdrop-blur-xl border-b border-gray-200 dark:border-[#29364F] shadow-xl">
-      <div class="flex flex-col gap-4 text-sm font-semibold uppercase tracking-wide text-gray-700 dark:text-[#A7B4C8]">
-        <a href="#about" class="mobile-menu-link hover:text-[#22D3EE]">About</a>
-        <a href="#education" class="mobile-menu-link hover:text-[#22D3EE]">Education</a>
-        <a href="#skills" class="mobile-menu-link hover:text-[#22D3EE]">Skills</a>
-        <a href="#projects" class="mobile-menu-link hover:text-[#22D3EE]">Projects</a>
-        <a href="Hemanth_B_Resume_Standard.pdf" target="_blank" download class="mobile-menu-link text-[#22D3EE]">Download Resume</a>
-        <a href="#contact" class="mobile-menu-link hover:text-[#22D3EE]">Contact</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <section class="min-h-screen flex items-center pt-28 pb-12 max-w-6xl mx-auto px-6">
-    <div class="grid lg:grid-cols-12 gap-8 items-center w-full">
-
-      <!-- Text & Buttons Column -->
-      <div class="lg:col-span-8 space-y-7">
-        <span class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold tracking-widest uppercase rounded-full bg-cyan-50 text-cyan-900 dark:bg-[#151F33] dark:text-[#22D3EE] border border-cyan-200 dark:border-[#29364F]">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#22D3EE] animate-pulse"></span>
-          Computer Science & Engineering Graduate
-        </span>
-
-        <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight leading-tight uppercase text-gray-900 dark:text-[#F1F5F9]">
-          HI, I'M <br>
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#22D3EE] via-[#8B5CF6] to-[#C084FC]">
-            HEMANTH B
-          </span>
-        </h1>
-
-        <p class="text-lg sm:text-xl text-gray-600 dark:text-[#A7B4C8] leading-relaxed max-w-2xl font-normal">
-          Computer Science & Engineering graduate specializing in <strong class="text-[#22D3EE] font-semibold">Data Analytics</strong>, <strong class="text-[#22D3EE] font-semibold">Machine Learning</strong> and <strong class="text-[#22D3EE] font-semibold">Full-Stack Application Development</strong>. Passionate about feature engineering, behavioral risk modeling and building scalable software systems.
-        </p>
-
-        <!-- Action Buttons Row -->
-        <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2 pb-1">
-          <a href="Hemanth_B_Resume_Standard.pdf" target="_blank" download class="px-5 py-3.5 sm:px-6 sm:py-3.5 rounded-xl bg-gray-100/60 dark:bg-[#151F33] border border-gray-300 dark:border-[#29364F] text-gray-700 dark:text-[#A7B4C8] hover:border-[#22D3EE] hover:text-[#22D3EE] font-bold text-xs sm:text-sm tracking-wide uppercase transition-all whitespace-nowrap flex items-center gap-2">
-            <i data-lucide="download" class="w-4 h-4 opacity-75"></i> Download Resume
-          </a>
-          
-          <a href="#projects" class="px-5 py-3.5 sm:px-6 sm:py-3.5 rounded-xl border border-gray-300 dark:border-[#29364F] hover:border-[#22D3EE] hover:text-[#22D3EE] font-bold text-xs sm:text-sm tracking-wide uppercase transition-all whitespace-nowrap">
-            Explore Projects
-          </a>
-          
-          <a href="#contact" class="px-5 py-3.5 sm:px-6 sm:py-3.5 rounded-xl border border-gray-300 dark:border-[#29364F] hover:bg-gray-100 dark:hover:bg-[#151F33] font-bold text-xs sm:text-sm tracking-wide uppercase transition-all whitespace-nowrap">
-            Get In Touch
-          </a>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-6 pt-4 text-gray-500 dark:text-[#A7B4C8] text-sm font-medium">
-          <a href="https://github.com/Hemanth-bs" target="_blank" class="flex items-center gap-2 hover:text-[#22D3EE] transition-colors">
-            <i data-lucide="github" class="w-5 h-5"></i> GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/hemanthb19/" target="_blank" class="flex items-center gap-2 hover:text-[#22D3EE] transition-colors">
-            <i data-lucide="linkedin" class="w-5 h-5"></i> LinkedIn
-          </a>
-          <div class="flex items-center gap-2 text-gray-600 dark:text-[#A7B4C8]">
-            <i data-lucide="map-pin" class="w-5 h-5 text-[#22D3EE]"></i> Bengaluru, Karnataka, India
-          </div>
-        </div>
-      </div>
-
-      <!-- Resized Profile Image Widget -->
-      <div class="lg:col-span-4 flex justify-center lg:justify-end relative group">
-        <div class="relative max-w-[220px] sm:max-w-[260px] lg:max-w-[320px] w-full rounded-2xl border-2 border-gray-200/50 dark:border-[#29364F] overflow-hidden shadow-2xl bg-gray-100 dark:bg-[#151F33] aspect-[4/5]">
-          <img src="pic.jpeg" alt="Hemanth B Portrait" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500" />
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- About Me Section -->
-  <section id="about" class="py-24 bg-gray-100/70 dark:bg-[#0D1424] border-y border-gray-200 dark:border-[#29364F]">
-    <div class="max-w-6xl mx-auto px-6">
-      <p class="text-[#22D3EE] font-bold tracking-widest text-xs uppercase mb-2">PROFESSIONAL SUMMARY</p>
-      <h2 class="text-3xl font-extrabold mb-8 text-gray-900 dark:text-[#F1F5F9]">ABOUT ME</h2>
-
-      <div class="grid md:grid-cols-12 gap-10 items-start">
-        <div class="md:col-span-7 space-y-5 text-gray-600 dark:text-[#A7B4C8] leading-relaxed text-lg">
-          <p>
-            I am a Computer Science and Engineering graduate from <strong class="text-gray-900 dark:text-[#F1F5F9] font-semibold">Bangalore Institute of Technology</strong> with a strong foundation in Data Analytics, Machine Learning and Application Development.
-          </p>
-          <p>
-            My technical focus centers on engineering behavioral features, analyzing transaction graph relationships and implementing explainable AI models using <strong class="text-gray-900 dark:text-[#F1F5F9] font-semibold">SHAP</strong>. I excel at building full-stack applications with <strong class="text-gray-900 dark:text-[#F1F5F9] font-semibold">FastAPI</strong>, <strong class="text-gray-900 dark:text-[#F1F5F9] font-semibold">Flask</strong>, <strong class="text-gray-900 dark:text-[#F1F5F9] font-semibold">React</strong> and <strong class="text-gray-900 dark:text-[#F1F5F9] font-semibold">PostgreSQL</strong> to convert complex requirements into intuitive digital products.
-          </p>
-        </div>
-
-        <div class="md:col-span-5 space-y-4">
-          <!-- Languages Card with Globe Icon -->
-          <div class="p-6 rounded-2xl bg-white dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F] flex items-center gap-4">
-            <div class="p-3 rounded-xl bg-cyan-50 dark:bg-[#0D1424] text-[#22D3EE] border border-transparent dark:border-[#29364F]">
-              <i data-lucide="globe" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <h3 class="font-bold text-base mb-1 text-gray-900 dark:text-[#F1F5F9] uppercase tracking-wider">LANGUAGES</h3>
-              <p class="text-sm text-gray-600 dark:text-[#A7B4C8]">English, Kannada, Hindi, Telugu</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Education Section -->
-  <section id="education" class="py-24">
-    <div class="max-w-6xl mx-auto px-6">
-      <p class="text-[#22D3EE] font-bold tracking-widest text-xs uppercase mb-2">ACADEMIC BACKGROUND</p>
-      <h2 class="text-3xl font-extrabold mb-10 text-gray-900 dark:text-[#F1F5F9]">EDUCATION</h2>
-
-      <div class="space-y-6 max-w-4xl">
-        <div class="p-7 rounded-2xl bg-white dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F] flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-          <div>
-            <span class="text-xs font-bold uppercase px-3 py-1 rounded-md bg-cyan-50 dark:bg-[#0D1424] text-cyan-800 dark:text-[#22D3EE] border border-transparent dark:border-[#29364F]">Bachelor of Engineering</span>
-            <h3 class="text-xl font-extrabold mt-3 text-gray-900 dark:text-[#F1F5F9]">Computer Science and Engineering</h3>
-            <p class="text-gray-600 dark:text-[#A7B4C8] font-medium">Bangalore Institute of Technology, Bengaluru</p>
-          </div>
-          <div class="text-left sm:text-right">
-            <span class="text-xl font-extrabold text-[#22D3EE]">CGPA: 8.71 / 10</span>
-          </div>
-        </div>
-
-        <div class="p-7 rounded-2xl bg-white dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F] flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-          <div>
-            <h3 class="text-lg font-bold text-gray-900 dark:text-[#F1F5F9]">Pre-University Course (PCMB)</h3>
-            <p class="text-gray-600 dark:text-[#A7B4C8]">Alva's PU College, Moodbidri</p>
-          </div>
-          <div class="text-left sm:text-right">
-            <span class="font-bold text-gray-700 dark:text-[#F1F5F9] text-lg">91.5%</span>
-          </div>
-        </div>
-
-        <div class="p-7 rounded-2xl bg-white dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F] flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-          <div>
-            <h3 class="text-lg font-bold text-gray-900 dark:text-[#F1F5F9]">SSLC</h3>
-            <p class="text-gray-600 dark:text-[#A7B4C8]">Kishora Vidya Bhavana, Chintamani</p>
-          </div>
-          <div class="text-left sm:text-right">
-            <span class="font-bold text-gray-700 dark:text-[#F1F5F9] text-lg">97.92%</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Technical Skills Section -->
-  <section id="skills" class="py-24 bg-gray-100/70 dark:bg-[#0D1424] border-y border-gray-200 dark:border-[#29364F]">
-    <div class="max-w-6xl mx-auto px-6">
-      <p class="text-[#22D3EE] font-bold tracking-widest text-xs uppercase mb-2">TECHNICAL TOOLKIT</p>
-      <h2 class="text-3xl font-extrabold mb-10 text-gray-900 dark:text-[#F1F5F9]">TECHNICAL SKILLS</h2>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="p-7 rounded-2xl bg-white dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F]">
-          <i data-lucide="code-2" class="text-[#22D3EE] w-8 h-8 mb-4"></i>
-          <h3 class="font-bold text-lg mb-4 text-gray-900 dark:text-[#F1F5F9] uppercase tracking-wide">Programming Languages</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">SQL</span>
-            <span class="skill-tag">Java</span>
-            <span class="skill-tag">C</span>
-          </div>
-        </div>
-
-        <div class="p-7 rounded-2xl bg-white dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F]">
-          <i data-lucide="line-chart" class="text-[#22D3EE] w-8 h-8 mb-4"></i>
-          <h3 class="font-bold text-lg mb-4 text-gray-900 dark:text-[#F1F5F9] uppercase tracking-wide">Data Analytics</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">Pandas</span>
-            <span class="skill-tag">Behavioral Feature Engineering</span>
-            <span class="skill-tag">Risk Scoring</span>
-            <span class="skill-tag">Graph Analytics</span>
-            <span class="skill-tag">SHAP</span>
-          </div>
-        </div>
-
-        <div class="p-7 rounded-2xl bg-white dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F] flex flex-col justify-between">
-          <div>
-            <i data-lucide="database" class="text-[#22D3EE] w-8 h-8 mb-4"></i>
-            <h3 class="font-bold text-lg mb-4 uppercase text-gray-900 dark:text-[#F1F5F9] tracking-wide">Database Systems</h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="skill-tag">PostgreSQL</span>
-              <span class="skill-tag">MySQL</span>
-              <span class="skill-tag">MongoDB</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="p-7 rounded-2xl bg-white dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F]">
-          <i data-lucide="layout" class="text-[#22D3EE] w-8 h-8 mb-4"></i>
-          <h3 class="font-bold text-lg mb-4 uppercase text-gray-900 dark:text-[#F1F5F9] tracking-wide">Application Development</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">FastAPI</span>
-            <span class="skill-tag">Flask</span>
-            <span class="skill-tag">REST APIs</span>
-            <span class="skill-tag">Backend Integration</span>
-          </div>
-        </div>
-
-        <div class="p-7 rounded-2xl bg-white dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F]">
-          <i data-lucide="cpu" class="text-[#22D3EE] w-8 h-8 mb-4"></i>
-          <h3 class="font-bold text-lg mb-4 uppercase text-gray-900 dark:text-[#F1F5F9] tracking-wide">AI & Machine Learning</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">Scikit-learn</span>
-            <span class="skill-tag">Deep Learning</span>
-            <span class="skill-tag">LLMs</span>
-            <span class="skill-tag">RAG</span>
-          </div>
-        </div>
-
-        <div class="p-7 rounded-2xl bg-white dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F]">
-          <i data-lucide="terminal" class="text-[#22D3EE] w-8 h-8 mb-4"></i>
-          <h3 class="font-bold text-lg mb-4 uppercase text-gray-900 dark:text-[#F1F5F9] tracking-wide">Developer Tools</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">Git</span>
-            <span class="skill-tag">GitHub</span>
-            <span class="skill-tag">Postman</span>
-            <span class="skill-tag">VS Code</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Projects Section -->
-  <section id="projects" class="py-24">
-    <div class="max-w-6xl mx-auto px-6">
-      <p class="text-[#22D3EE] font-bold tracking-widest text-xs uppercase mb-2">PORTFOLIO SHOWCASE</p>
-      <h2 class="text-3xl font-extrabold mb-8 text-gray-900 dark:text-[#F1F5F9]">FEATURED PROJECTS</h2>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-        <!-- Financial Fraud Detection -->
-        <div class="project-card p-7 rounded-2xl bg-white dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F] flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-cyan-50 text-cyan-900 dark:bg-[#0D1424] dark:text-[#22D3EE] border border-transparent dark:border-[#29364F]">
-                Feb 2026 – Sep 2026
-              </span>
-            </div>
-
-            <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-[#F1F5F9]">Financial Fraud Detection & Risk Analytics System</h3>
-            <p class="text-gray-600 dark:text-[#A7B4C8] text-sm leading-relaxed mb-4">
-              Developed a fraud detection system combining ML predictions with dynamic transaction risk scoring. Engineered behavioral features, analyzed transaction relationships with graph analytics and used SHAP for explainable risk analysis.
-            </p>
-          </div>
-
-          <div>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">Pandas</span>
-              <span class="skill-tag">FastAPI</span>
-              <span class="skill-tag">PostgreSQL</span>
-              <span class="skill-tag">SHAP</span>
-              <span class="skill-tag">igraph</span>
-            </div>
-            <button onclick="openModal('fraud')" class="w-full py-3 rounded-xl bg-gray-100 dark:bg-[#0D1424] border border-transparent dark:border-[#29364F] hover:bg-[#8B5CF6] hover:text-white dark:hover:bg-[#8B5CF6] dark:hover:text-white font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2">
-              View Project Details <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- TalentLens AI -->
-        <div class="project-card p-7 rounded-2xl bg-white dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F] flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-cyan-50 text-cyan-900 dark:bg-[#0D1424] dark:text-[#22D3EE] border border-transparent dark:border-[#29364F]">
-                Jul 2026 – Oct 2026
-              </span>
-            </div>
-
-            <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-[#F1F5F9]">TalentLens AI - Resume Matching Platform</h3>
-            <p class="text-gray-600 dark:text-[#A7B4C8] text-sm leading-relaxed mb-4">
-              Recruitment application supporting automated resume processing, job management and candidate matching. Combined semantic similarity with LLM analysis and candidate feedback.
-            </p>
-          </div>
-
-          <div>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">React</span>
-              <span class="skill-tag">FastAPI</span>
-              <span class="skill-tag">MongoDB</span>
-              <span class="skill-tag">RAG</span>
-            </div>
-            <button onclick="openModal('talentlens')" class="w-full py-3 rounded-xl bg-gray-100 dark:bg-[#0D1424] border border-transparent dark:border-[#29364F] hover:bg-[#8B5CF6] hover:text-white dark:hover:bg-[#8B5CF6] dark:hover:text-white font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2">
-              View Project Details <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Agriculens -->
-        <div class="project-card p-7 rounded-2xl bg-white dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F] flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-cyan-50 text-cyan-900 dark:bg-[#0D1424] dark:text-[#22D3EE] border border-transparent dark:border-[#29364F]">
-                Aug 2025 – Nov 2025
-              </span>
-            </div>
-
-            <h3 class="text-xl font-bold mb-3 text-gray-900 dark:text-[#F1F5F9]">Agriculens - Crop Leaf Disease Detection</h3>
-            <p class="text-gray-600 dark:text-[#A7B4C8] text-sm leading-relaxed mb-4">
-              AI application classifying crop leaf diseases using CNN and Vision Transformer models. Integrated model inference through Flask APIs with chatbot functionality and multilingual support.
-            </p>
-          </div>
-
-          <div>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              <span class="skill-tag">CNN</span>
-              <span class="skill-tag">Vision Transformers</span>
-              <span class="skill-tag">Flask</span>
-              <span class="skill-tag">React</span>
-              <span class="skill-tag">MongoDB</span>
-            </div>
-            <button onclick="openModal('agriculens')" class="w-full py-3 rounded-xl bg-gray-100 dark:bg-[#0D1424] border border-transparent dark:border-[#29364F] hover:bg-[#8B5CF6] hover:text-white dark:hover:bg-[#8B5CF6] dark:hover:text-white font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2">
-              View Project Details <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="py-24 bg-gray-100/70 dark:bg-[#0D1424] border-t border-gray-200 dark:border-[#29364F]">
-    <div class="max-w-6xl mx-auto px-6 text-center">
-      <p class="text-[#22D3EE] font-bold tracking-widest text-xs uppercase mb-2">LET'S CONNECT</p>
-      <h2 class="text-4xl font-extrabold mb-4 uppercase text-gray-900 dark:text-[#F1F5F9]">Get In Touch</h2>
-      <p class="text-gray-600 dark:text-[#A7B4C8] max-w-xl mx-auto leading-relaxed mb-8">
-        I am actively seeking engineering and software development opportunities where I can apply my skills in data analytics and full-stack development.
-      </p>
-
-      <div class="inline-flex flex-col sm:flex-row gap-4 items-center justify-center mb-8">
-        <button onclick="copyToClipboard('hemanthbyrareddy@gmail.com')" class="px-7 py-3.5 rounded-xl bg-[#8B5CF6] hover:bg-[#22D3EE] text-white font-bold tracking-wide flex items-center gap-2 transition-all">
-          <i data-lucide="mail" class="w-5 h-5"></i>
-          hemanthbyrareddy@gmail.com
-        </button>
-        <button onclick="copyToClipboard('+918660265334')" class="px-7 py-3.5 rounded-xl border border-gray-300 dark:border-[#29364F] hover:bg-gray-100 dark:hover:bg-[#151F33] font-bold tracking-wide flex items-center gap-2 transition-all">
-          <i data-lucide="phone" class="w-5 h-5"></i>
-          +91-8660265334
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="py-8 text-center text-sm text-gray-500 border-t border-gray-200 dark:border-[#29364F]">
-    <p>© 2026 HEMANTH B. All rights reserved.</p>
-  </footer>
-
-  <!-- Deep-Dive Modal Overlay -->
-  <div id="modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4 sm:p-6 backdrop-blur-md">
-    <div class="bg-white dark:bg-[#151F33] border border-gray-200 dark:border-[#29364F] rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto modal-scroll p-6 sm:p-10 space-y-6 relative shadow-2xl">
-      
-      <!-- Close Button -->
-      <button onclick="closeModal()" class="absolute top-6 right-6 p-2 rounded-full bg-gray-100 dark:bg-[#0D1424] text-gray-500 hover:text-[#22D3EE] transition-colors">
-        <i data-lucide="x" class="w-6 h-6"></i>
-      </button>
-
-      <!-- Modal Header -->
-      <div class="space-y-2">
-        <span id="modal-timeline" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-50 text-cyan-900 dark:bg-[#0D1424] dark:text-[#22D3EE] border border-transparent dark:border-[#29364F]"></span>
-        <h3 id="modal-title" class="text-2xl sm:text-3xl font-extrabold pt-2 text-gray-900 dark:text-[#F1F5F9]"></h3>
-      </div>
-
-      <!-- Tech Stack Badges -->
-      <div>
-        <h4 class="text-xs font-bold tracking-widest text-[#22D3EE] uppercase mb-2">Technologies Used</h4>
-        <div id="modal-tags" class="flex flex-wrap gap-2"></div>
-      </div>
-
-      <hr class="border-gray-200 dark:border-[#29364F]" />
-
-      <!-- Deep Dive Content -->
-      <div class="space-y-6">
-        <div>
-          <h4 class="text-sm font-bold tracking-widest text-gray-900 dark:text-[#F1F5F9] uppercase mb-2">Executive Summary</h4>
-          <p id="modal-summary" class="text-gray-600 dark:text-[#A7B4C8] leading-relaxed text-sm sm:text-base"></p>
-        </div>
-
-        <div>
-          <h4 class="text-sm font-bold tracking-widest text-gray-900 dark:text-[#F1F5F9] uppercase mb-3">System Architecture & Technical Highlights</h4>
-          <ul id="modal-highlights" class="space-y-2 text-sm sm:text-base text-gray-600 dark:text-[#A7B4C8]"></ul>
-        </div>
-
-        <div>
-          <h4 class="text-sm font-bold tracking-widest text-gray-900 dark:text-[#F1F5F9] uppercase mb-3">Key Technical Contributions</h4>
-          <ul id="modal-contributions" class="space-y-2 text-sm sm:text-base text-gray-600 dark:text-[#A7B4C8]"></ul>
-        </div>
-      </div>
-
-      <!-- Action Footer -->
-      <div class="pt-4 flex flex-wrap justify-between items-center gap-4">
-        <a id="modal-github" href="https://github.com/Hemanth-bs" target="_blank" class="px-6 py-2.5 rounded-xl border border-gray-300 dark:border-[#29364F] hover:border-[#22D3EE] hover:text-[#22D3EE] font-bold text-sm transition-colors flex items-center gap-2">
-          <i data-lucide="github" class="w-4 h-4"></i> View Code on GitHub
-        </a>
-        <button onclick="closeModal()" class="px-6 py-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#22D3EE] text-white font-bold text-sm transition-colors">
-          Close Project Overview
-        </button>
-      </div>
-
-    </div>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header" id="top">
+  <div class="nav wrap">
+    <a href="#top" class="brand" aria-label="Hemanth B, homepage"><span class="monogram" aria-hidden="true">HB</span><span class="brand-name">HEMANTH B</span></a>
+    <nav class="nav-links" id="navigation" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#research">Research</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions"><a class="nav-resume" href="Hemanth_B_Resume.pdf" download>Resume <span aria-hidden="true">↗</span></a><button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" title="Change theme"><span aria-hidden="true" id="theme-icon">☀</span></button><button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true">☰</span></button></div>
   </div>
-
-  <script>
-    lucide.createIcons();
-
-    // Theme Toggle Logic
-    const toggleBtn = document.getElementById('theme-toggle');
-    toggleBtn.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-      const isDark = document.documentElement.classList.contains('dark');
-      document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-      lucide.createIcons();
-    });
-
-    // Accessible mobile navigation
-    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (mobileMenuToggle && mobileMenu) {
-      mobileMenuToggle.addEventListener('click', () => {
-        const isOpen = !mobileMenu.classList.contains('hidden');
-        mobileMenu.classList.toggle('hidden');
-        mobileMenuToggle.setAttribute('aria-expanded', String(!isOpen));
-        mobileMenuToggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-        mobileMenuToggle.innerHTML = `<i data-lucide="${isOpen ? 'menu' : 'x'}" class="w-5 h-5"></i>`;
-        lucide.createIcons();
-      });
-      document.querySelectorAll('.mobile-menu-link').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          mobileMenuToggle.setAttribute('aria-expanded', 'false');
-          mobileMenuToggle.setAttribute('aria-label', 'Open navigation');
-          mobileMenuToggle.innerHTML = '<i data-lucide="menu" class="w-5 h-5"></i>';
-          lucide.createIcons();
-        });
-      });
-    }
-
-    // Copy to Clipboard Toast
-    function copyToClipboard(text) {
-      navigator.clipboard.writeText(text);
-      alert('Copied to clipboard: ' + text);
-    }
-
-    // Comprehensive Deep-Dive Project Data
-    const projectDetails = {
-      fraud: {
-        title: "Financial Fraud Detection & Risk Analytics System",
-        timeline: "Feb 2026 – Sep 2026",
-        summary: "An end-to-end Machine Learning pipeline and risk analytics platform built to identify high-risk financial transactions in real time. The system combines behavioral feature engineering, graph-based transaction relationship analysis and SHAP explainability to support transparent risk assessment for financial monitoring.",
-        highlights: [
-          "<strong>Risk Scoring Engine:</strong> Integrated Scikit-learn Machine Learning models with dynamic rule-based scoring to generate holistic transaction risk indicators.",
-          "<strong>Graph Analytics:</strong> Employed <code>igraph</code> to construct network graphs representing money movement pathways, discovering hidden fraud rings and cyclical payment networks.",
-          "<strong>Explainable AI (XAI):</strong> Built an interpretability layer using SHAP (SHapley Additive exPlanations) to explain individual transaction risk predictions for fraud compliance teams."
-        ],
-        contributions: [
-          "Engineered over 25+ behavioral transaction features capturing temporal spending anomalies, velocity spikes and historical counterparty patterns.",
-          "Integrated high-throughput REST APIs using <strong>FastAPI</strong> backed by an optimized <strong>PostgreSQL</strong> relational database schema.",
-          "Designed automated alert routing for anomalous risk profiles exceeding confidence thresholds."
-        ],
-        tags: ["Python", "Pandas", "Scikit-learn", "FastAPI", "PostgreSQL", "SHAP", "igraph"]
-      },
-      talentlens: {
-        title: "TalentLens AI - Resume Matching Platform",
-        timeline: "Jul 2026 – Oct 2026",
-        summary: "A modern intelligent recruitment platform designed to streamline candidate-to-job matching. TalentLens AI automates resume parsing, candidate scoring and feedback generation using Retrieval-Augmented Generation (RAG) and Large Language Model (LLM) analytical workflows.",
-        highlights: [
-          "<strong>Hybrid Search Engine:</strong> Combines keyword indexing, skill-based taxonomy and semantic embedding vectors to match candidate profiles accurately against job descriptions.",
-          "<strong>Retrieval-Augmented Generation (RAG):</strong> Utilizes RAG context pipelines to cross-reference candidate qualifications against complex job requirements with minimal hallucination.",
-          "<strong>Role-Based Access Control (RBAC):</strong> Custom authentication architecture providing segregated workflows for HR hiring teams, hiring managers and job candidates."
-        ],
-        contributions: [
-          "Developed asynchronous backend services in <strong>FastAPI</strong> connected to <strong>MongoDB</strong> document stores for candidate profiles and job postings.",
-          "Built intuitive candidate and recruiter dashboards using <strong>React</strong> with real-time matching score visualizers.",
-          "Implemented automated feedback generation models providing actionable resume improvement tips for applicants."
-        ],
-        tags: ["Python", "React", "FastAPI", "MongoDB", "REST APIs", "RAG", "LLMs"]
-      },
-      agriculens: {
-        title: "Agriculens - Crop Leaf Disease Detection System",
-        timeline: "Aug 2025 – Nov 2025",
-        summary: "A computer-vision-powered agricultural diagnostic application built to classify crop leaf diseases accurately from field imagery. The application pairs deep learning vision models with multilingual conversational support to deliver instant treatment guidance to farmers.",
-        highlights: [
-          "<strong>Dual Vision Architecture:</strong> Implemented and benchmarked Convolutional Neural Networks (CNN) alongside Vision Transformers (ViT) to achieve robust classification accuracy across multi-crop leaf datasets.",
-          "<strong>Multilingual Advisory Bot:</strong> Built an interactive conversational agent supporting local regional languages to explain crop health diagnostics and recommend organic remedies.",
-          "<strong>Lightweight API Inference:</strong> Wrapped model inference pipelines inside scalable <strong>Flask</strong> REST endpoints for fast mobile rendering."
-        ],
-        contributions: [
-          "Trained and fine-tuned CNN and Vision Transformer architectures using data augmentation techniques to resist varying field lighting conditions.",
-          "Integrated MongoDB database schemas to store historical diagnostic scans, disease progression trends and localized weather metrics.",
-          "Designed a mobile-first responsive frontend in <strong>React</strong> allowing single-tap camera image upload."
-        ],
-        tags: ["Python", "CNN", "Vision Transformers", "Flask", "React", "MongoDB"]
-      }
-    };
-
-    function openModal(key) {
-      const data = projectDetails[key];
-      document.getElementById('modal-title').innerText = data.title;
-      document.getElementById('modal-timeline').innerText = data.timeline;
-      document.getElementById('modal-summary').innerText = data.summary;
-      
-      // Render Tech Tags
-      const tagsContainer = document.getElementById('modal-tags');
-      tagsContainer.innerHTML = data.tags.map(t => `<span class="skill-tag">${t}</span>`).join('');
-      
-      // Render Architecture Highlights
-      const highlightsContainer = document.getElementById('modal-highlights');
-      highlightsContainer.innerHTML = data.highlights.map(h => `<li class="flex items-start gap-2"><span class="text-[#22D3EE] font-bold">•</span><span>${h}</span></li>`).join('');
-
-      // Render Contributions
-      const contribContainer = document.getElementById('modal-contributions');
-      contribContainer.innerHTML = data.contributions.map(c => `<li class="flex items-start gap-2"><span class="text-[#22D3EE] font-bold">•</span><span>${c}</span></li>`).join('');
-
-      document.getElementById('modal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      lucide.createIcons();
-    }
-
-    function closeModal() {
-      document.getElementById('modal').classList.add('hidden');
-      document.body.style.overflow = 'auto';
-    }
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeModal();
-    });
-    document.getElementById('modal').addEventListener('click', (event) => {
-      if (event.target.id === 'modal') closeModal();
-    });
-  </script>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-content">
+      <div class="eyebrow availability">Open to engineering opportunities</div>
+      <p class="hero-intro">Hello, I'm</p>
+      <h1 id="hero-title">Hemanth <span>B</span></h1>
+      <h2 class="hero-role"><span class="role-line"><span>Software Developer</span><span class="role-separator" aria-hidden="true">|</span><span>Full-Stack Developer</span></span><span class="role-line"><span>AI/ML</span><span class="role-separator" aria-hidden="true">|</span><span>Data Analytics &amp; Data Science</span></span></h2>
+      <p class="hero-lede">I build intelligent, end-to-end applications using full-stack development, backend engineering and AI. I apply data analytics and data science to uncover insights, build predictive models and solve real-world problems.</p>
+      <div class="hero-actions"><a href="#projects" class="button primary">Explore my work <span aria-hidden="true">↘</span></a><a href="Hemanth_B_Resume.pdf" class="button secondary" download>Download resume <span aria-hidden="true">↓</span></a></div>
+      <div class="social-links"><a href="https://github.com/Hemanth-bs" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/hemanthb19/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><span class="location">Bengaluru, India</span></div>
+    </div>
+    <div class="portrait-area">
+      <div class="portrait-card"><div class="portrait-top"><span>Bangalore Institute of Technology</span></div><img src="pic.jpeg" width="360" height="450" alt="Portrait of Hemanth B" fetchpriority="high"><div class="portrait-caption"><div><span class="label">Computer Science & Engineering</span><strong>Building with data & AI</strong></div><span class="portrait-mark" aria-hidden="true">HB</span></div></div>
+    </div>
+  </section>
+  <div class="wrap"><div class="stats" aria-label="Portfolio highlights"><div><strong>8.72<span>/10</span></strong><span>Engineering CGPA</span></div><div><strong>3</strong><span>Featured AI projects</span></div><div><strong>6</strong><span>ML models in FinFraudShield</span></div><div><strong>2nd</strong><span>College project competition</span></div></div></div>
+  <section class="wrap section" id="about">
+    <div class="section-heading"><p class="eyebrow">About</p><h2>Engineering with purpose</h2></div>
+    <div class="about-grid"><div><p class="lead">I'm a Computer Science and Engineering student at Bangalore Institute of Technology, graduating in 2027, with hands-on experience in full-stack development, backend engineering, AI/ML and data science projects.</p><p>I enjoy solving problems across the stack: building React interfaces, developing REST APIs, integrating databases and deploying applications. I also explore and preprocess data, engineer features, train and evaluate models, and explain predictions. My projects span fraud detection and risk analytics, intelligent recruitment, and crop disease classification.</p><p>I'm looking for opportunities in software engineering, full-stack and backend development, AI/ML, data analytics and data science where I can contribute and keep learning.</p></div><aside class="panel focus-panel"><h3>Areas of interest</h3><ul class="focus-list"><li><span>01</span> Full-stack, backend &amp; API development</li><li><span>02</span> Machine learning & deep learning</li><li><span>03</span> Generative AI & semantic retrieval</li><li><span>04</span> Data analytics, data science &amp; explainability</li></ul><div class="languages"><span class="label">Languages</span><p>English / Kannada / Hindi / Telugu</p></div></aside></div>
+  </section>
+  <section class="projects-section" id="projects"><div class="wrap section">
+    <div class="section-heading section-heading-row"><div><p class="eyebrow">Selected work</p><h2>Projects that solve real problems</h2></div><p>Three applications spanning full-stack engineering, applied machine learning, data analytics and computer vision</p></div>
+    <article class="project featured" aria-labelledby="fraud-title"><div class="project-copy"><div class="project-meta"><span class="pill accent">Flagship project</span><span>Feb – Sep 2026</span></div><h3 id="fraud-title">FinFraudShield</h3><p class="project-subtitle">Financial Fraud Detection, Prevention & Risk Analytics</p><p>Hybrid machine learning and behavioral intelligence to identify suspicious transactions, explain predictions and support risk-aware transaction decisions</p><div class="role"><span>My role</span><strong>Backend development</strong></div><div class="tags"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Scikit-learn</span><span>SHAP</span><span>igraph</span></div><div class="project-actions"><button type="button" class="button primary small" data-project="fraud">Project details <span aria-hidden="true">↗</span></button><a class="button secondary small" href="https://github.com/Hemanth-bs/FinancialFraudBackend" target="_blank" rel="noopener noreferrer">Backend code <span aria-hidden="true">↗</span></a></div></div>
+    <div class="project-visual fraud-visual" aria-label="Conceptual system architecture: transaction inputs feed behavioral and graph features, six models calculate a risk score and SHAP explanations support four risk routes."><div class="visual-heading"><span class="visual-kicker"> RISK ENGINE</span><span class="visual-note">System overview</span></div><div class="flow"><div class="flow-node wide"><span class="flow-icon" aria-hidden="true">↳</span><span><b>Transaction inputs</b><small>Behavioral + graph features</small></span></div><div class="flow-line"></div><div class="flow-node engine"><div><span class="label">Hybrid ML ensemble</span><b>6 models / 1 risk score</b></div><div class="model-grid" aria-hidden="true"><span>LR</span><span>RF</span><span>XGB</span><span>LGBM</span><span>MLP</span><span>IF</span></div></div><div class="flow-line"></div><div class="flow-node wide"><span class="flow-icon purple" aria-hidden="true">✦</span><span><b>Explainable decisions</b><small>SHAP feature-level explanations</small></span></div><div class="risk-row"><span class="risk low">Low</span><span class="risk medium">Medium</span><span class="risk high">High</span><span class="risk extreme">Extreme</span></div></div><p class="visual-footer">Conceptual architecture — evaluated using PaySim data</p></div></article>
+    <article class="project featured" aria-labelledby="talent-title">
+      <div class="project-copy">
+        <div class="project-meta"><span class="pill project-badge-talent">Generative AI / RAG</span><span>Jul – Dec 2026</span></div>
+        <h3 id="talent-title">TalentLens AI</h3>
+        <p class="project-subtitle">AI-powered resume matching and recruitment platform</p>
+        <p>Combines resume processing, job management and candidate-job matching with skill-based scoring, keyword matching, semantic search and LLM-assisted feedback</p>
+        <div class="role"><span>My contribution</span><strong>Full-stack development &amp; AI integration</strong></div>
+        <div class="tags"><span>React</span><span>Node.js</span><span>Express.js</span><span>FastAPI</span><span>MongoDB</span><span>RAG</span><span>LLMs</span></div>
+        <div class="project-actions"><button type="button" class="button primary small" data-project="talent">Project details <span aria-hidden="true">↗</span></button><a class="button secondary small" href="https://github.com/Hemanth-bs/TalentLens-AI" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="project-visual talent-visual" aria-label="Conceptual system architecture: resume and job description inputs are analyzed using skills, keywords and vector similarity, then retrieval and language models provide candidate matching and feedback.">
+        <div class="visual-heading"><span class="visual-kicker">INTELLIGENT MATCHING</span><span class="visual-note">System overview</span></div>
+        <div class="flow">
+          <div class="flow-node wide"><span class="flow-icon" aria-hidden="true">⇄</span><span><b>Resume + job description</b><small>Candidate profile and role requirements</small></span></div>
+          <div class="flow-line"></div>
+          <div class="flow-node engine"><div><span class="label">Hybrid matching engine</span><b>Candidate-job relevance scoring</b></div><div class="model-grid model-grid-three"><span>Skills</span><span>Keywords</span><span>Embeddings</span></div></div>
+          <div class="flow-line"></div>
+          <div class="flow-node wide"><span class="flow-icon purple" aria-hidden="true">✦</span><span><b>RAG + LLM analysis</b><small>Context-aware resume evaluation</small></span></div>
+          <div class="diagram-outputs"><span>Match score</span><span>Skill insights</span><span>Feedback</span></div>
+        </div>
+        <p class="visual-footer">Conceptual architecture — AI-powered candidate matching</p>
+      </div>
+    </article>
+    <article class="project featured" aria-labelledby="agri-title">
+      <div class="project-copy">
+        <div class="project-meta"><span class="pill project-badge-agri">Deep learning / Computer vision</span><span>Aug – Nov 2025</span></div>
+        <h3 id="agri-title">AgriCuLens</h3>
+        <p class="project-subtitle">AI-powered crop leaf disease detection system</p>
+        <p>Classifies crop leaf diseases using CNN and Vision Transformer models, with Flask inference APIs, a React interface and multilingual chatbot assistance</p>
+        <div class="role"><span>My contribution</span><strong>Deep learning &amp; model integration</strong></div>
+        <div class="tags"><span>Python</span><span>CNN</span><span>ViT</span><span>Flask</span><span>React</span><span>MongoDB</span></div>
+        <div class="project-actions"><button type="button" class="button primary small" data-project="agri">Project details <span aria-hidden="true">↗</span></button><a class="button secondary small" href="https://github.com/Hemanth-bs/Agriculens" target="_blank" rel="noopener noreferrer">Backend code <span aria-hidden="true">↗</span></a><a class="button secondary small" href="https://github.com/Hemanth-bs/agriculens-frontend" target="_blank" rel="noopener noreferrer">Frontend code <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="project-visual agri-visual" aria-label="Conceptual system architecture: a preprocessed crop leaf image passes through CNN or Vision Transformer classification models, with Flask inference providing disease prediction and multilingual chatbot guidance.">
+        <div class="visual-heading"><span class="visual-kicker">COMPUTER VISION</span><span class="visual-note">System overview</span></div>
+        <div class="flow">
+          <div class="flow-node wide"><span class="flow-icon" aria-hidden="true">↳</span><span><b>Crop leaf image</b><small>Image upload and preprocessing</small></span></div>
+          <div class="flow-line"></div>
+          <div class="flow-node engine"><div><span class="label">Deep learning classifiers</span><b>Image classification</b></div><div class="model-grid model-grid-two"><span>CNN</span><span>Vision Transformer</span></div></div>
+          <div class="flow-line"></div>
+          <div class="flow-node wide"><span class="flow-icon" aria-hidden="true">✓</span><span><b>Disease prediction</b><small>Flask inference and React interface</small></span></div>
+          <div class="diagram-outputs"><span>Diagnosis</span><span>Chatbot</span><span>Languages</span></div>
+        </div>
+        <p class="visual-footer">Conceptual architecture — crop disease classification</p>
+      </div>
+    </article>
+  </div></section>
+  <section class="wrap section" id="skills"><div class="section-heading section-heading-row"><div><p class="eyebrow">Technical skills</p><h2>My engineering toolkit</h2></div><p>Technologies used in my projects and development practice</p></div><div class="skills-grid">
+    <article class="panel skill-card"><span class="skill-symbol" aria-hidden="true">&lt;/&gt;</span><h3>Programming</h3><div class="tags"><span>Python</span><span>SQL</span><span>Java</span><span>C</span><span>JavaScript</span></div></article>
+    <article class="panel skill-card"><span class="skill-symbol" aria-hidden="true">{ }</span><h3>Full-Stack Development</h3><div class="tags"><span>React</span><span>HTML</span><span>CSS</span><span>FastAPI</span><span>Flask</span><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>JWT</span><span>Google OAuth</span></div></article>
+    <article class="panel skill-card"><span class="skill-symbol" aria-hidden="true">◉</span><h3>AI & Machine Learning</h3><div class="tags"><span>Scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>Ensemble Learning</span><span>Deep Learning</span><span>CNN</span><span>ViT</span><span>MLP</span></div></article>
+    <article class="panel skill-card"><span class="skill-symbol" aria-hidden="true">✦</span><h3>Generative AI</h3><div class="tags"><span>LLMs</span><span>RAG</span><span>Embeddings</span><span>Semantic Search</span></div></article>
+    <article class="panel skill-card"><span class="skill-symbol" aria-hidden="true">▥</span><h3>Data Analytics &amp; Data Science</h3><div class="tags"><span>Pandas</span><span>NumPy</span><span>SQL</span><span>Exploratory Data Analysis</span><span>Data Preprocessing</span><span>Feature Engineering</span><span>Data Visualization</span><span>Model Evaluation</span><span>Risk Analytics</span><span>Graph Analytics</span><span>SHAP</span></div></article>
+    <article class="panel skill-card"><span class="skill-symbol" aria-hidden="true">▤</span><h3>Databases & Tools</h3><div class="tags"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Git</span><span>GitHub</span><span>Postman</span><span>VS Code</span><span>Vercel</span><span>Render</span></div></article>
+  </div></section>
+  <section class="research-section" id="research"><div class="wrap section"><div class="section-heading"><p class="eyebrow">Research & achievements</p><h2>Beyond the code</h2></div><div class="research-grid"><article class="panel paper-card"><div class="project-meta"><span class="pill accent">Accepted paper</span><span>ICETCS-2027 / Paper 605</span></div><h3>Financial Fraud Detection, Prevention and Risk Analytics System Using Hybrid Machine Learning with Adaptive Behavioral Intelligence</h3><p>Co-authored research on a six-model hybrid machine learning framework, adaptive behavioral risk scoring, graph forensics and SHAP-based explanations</p><div class="paper-meta"><span>Co-author: Hemanth B</span><span>Publication pending</span></div></article><div class="achievement-stack"><article class="panel achievement"><span class="achievement-icon" aria-hidden="true">02</span><div><h3>Second Prize</h3><p>College-level project competition</p></div></article><article class="panel achievement"><span class="achievement-icon" aria-hidden="true">✓</span><div><h3>Data Analytics Essentials</h3><p>Cisco Networking Academy / Jul 2026</p></div></article><article class="panel achievement"><span class="achievement-icon" aria-hidden="true">✓</span><div><h3>Full Stack Programming Course</h3><p>HTML, CSS, Java &amp; JavaScript / Udemy / Dec 2026</p></div></article></div></div></div></section>
+  <section class="wrap section" id="education"><div class="section-heading"><p class="eyebrow">Education</p><h2>Academic foundation</h2></div><div class="education-list"><article class="panel education-item"><div><p class="label">Bachelor of Engineering</p><h3>Computer Science & Engineering</h3><p>Bangalore Institute of Technology, Bengaluru / Expected 2027</p></div><div class="grade"><strong>8.72<span>/10</span></strong><span>CGPA</span></div></article><article class="panel education-item"><div><h3>Pre-University Course (PCMB)</h3><p>Alva's PU College, Moodbidri</p></div><div class="grade"><strong>91.5%</strong><span>Percentage</span></div></article><article class="panel education-item"><div><h3>SSLC</h3><p>Kishora Vidya Bhavana, Chintamani</p></div><div class="grade"><strong>97.92%</strong><span>Percentage</span></div></article></div></section>
+  <section id="contact" class="contact-section"><div class="wrap contact-panel"><div><p class="eyebrow">Contact</p><h2>Let's build something meaningful</h2><p>I'm open to software engineering, full-stack and backend development, AI/ML, data analytics and data science opportunities. Feel free to reach out.</p><div class="hero-actions"><a class="button primary" href="mailto:hemanthbyrareddy@gmail.com">Email me <span aria-hidden="true">↗</span></a><a class="button secondary" href="Hemanth_B_Resume.pdf" download>Download resume <span aria-hidden="true">↓</span></a></div></div><div class="contact-links"><a href="mailto:hemanthbyrareddy@gmail.com"><span class="label">Email</span><strong>hemanthbyrareddy@gmail.com</strong></a><a href="tel:+918660265334"><span class="label">Phone</span><strong>+91 86602 65334</strong></a><a href="https://www.linkedin.com/in/hemanthb19/" target="_blank" rel="noopener noreferrer"><span class="label">LinkedIn</span><strong>linkedin.com/in/hemanthb19 ↗</strong></a></div></div></section>
+</main>
+<footer class="wrap footer"><a href="#top" class="brand"><span class="monogram" aria-hidden="true">HB</span><span>Hemanth B</span></a><span>© 2026 Hemanth B</span><a href="https://github.com/Hemanth-bs/Portfolio" target="_blank" rel="noopener noreferrer">Portfolio source ↗</a></footer>
+<dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><div><p class="eyebrow" id="dialog-category">Project overview</p><h2 id="dialog-title"></h2></div><button class="icon-btn" id="dialog-close" type="button" aria-label="Close project details">×</button></div><div id="dialog-content"></div><div id="dialog-links" class="project-actions"></div></dialog>
 </body>
 </html>
