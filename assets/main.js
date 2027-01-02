@@ -41,7 +41,7 @@ window.matchMedia('(min-width: 801px)').addEventListener('change', e => { if (e.
 
 const projectData = {
   fraud: {
-    category: 'Backend development · Machine learning',
+    category: 'Data Science · Machine Learning',
     title: 'FinFraudShield',
     summary: 'A financial fraud detection, prevention and risk analytics system combining a hybrid machine learning ensemble with behavioral analytics and explainability to produce context-aware risk decisions',
     details: [
@@ -49,7 +49,7 @@ const projectData = {
       ['System architecture', 'Transaction data → behavioral and graph feature engineering → six calibrated ML models → combined risk score → risk-aware action → administrator dashboard and explanation'],
       ['Model ensemble', 'Logistic Regression, Random Forest, XGBoost, LightGBM, Multi-Layer Perceptron and Isolation Forest contribute different perspectives to the hybrid model.'],
       ['Risk-aware decisions', 'The system uses four risk levels for approval, extra verification, rejection and containment. SHAP provides feature-level explanations of risk predictions.'],
-      ['My contribution', 'Backend development, including API integration and supporting the application’s fraud and risk analytics workflow'],
+      ['My contribution', 'Preprocessed transaction data and developed and trained machine learning models for financial fraud detection and risk assessment'],
       ['Research & evaluation', 'The co-authored ICETCS-2027 paper evaluates the framework using the PaySim dataset. The paper has been accepted; publication is pending.']
     ],
     stack: ['Python', 'Pandas', 'Scikit-learn', 'XGBoost', 'LightGBM', 'FastAPI', 'PostgreSQL', 'SHAP', 'igraph']
