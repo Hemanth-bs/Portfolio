@@ -52,12 +52,7 @@ const projectData = {
       ['My contribution', 'Backend development, including API integration and supporting the application’s fraud and risk analytics workflow'],
       ['Research & evaluation', 'The co-authored ICETCS-2027 paper evaluates the framework using the PaySim dataset. The paper has been accepted; publication is pending.']
     ],
-    stack: ['Python', 'Pandas', 'Scikit-learn', 'XGBoost', 'LightGBM', 'FastAPI', 'PostgreSQL', 'SHAP', 'igraph'],
-    links: [
-      ['Backend repository', 'https://github.com/Hemanth-bs/FinancialFraudBackend'],
-      ['Dashboard repository', 'https://github.com/Hemanth-bs/FinancialFraudFrontend'],
-      ['Wallet repository', 'https://github.com/Hemanth-bs/FinancialFraudWalletFrontend']
-    ]
+    stack: ['Python', 'Pandas', 'Scikit-learn', 'XGBoost', 'LightGBM', 'FastAPI', 'PostgreSQL', 'SHAP', 'igraph']
   },
   talent: {
     category: 'Full-stack application · Generative AI',
@@ -70,8 +65,7 @@ const projectData = {
       ['LLM & RAG workflow', 'Retrieval and context-aware language-model analysis support resume evaluation and improvement suggestions.'],
       ['Application features', 'Candidate and recruiter workflows, job management, authentication, resume processing and match-score presentation']
     ],
-    stack: ['React', 'Node.js', 'Express.js', 'Python', 'FastAPI', 'MongoDB', 'REST APIs', 'Embeddings', 'RAG', 'LLMs'],
-    links: [['Project repository', 'https://github.com/Hemanth-bs/TalentLens-AI']]
+    stack: ['React', 'Node.js', 'Express.js', 'Python', 'FastAPI', 'MongoDB', 'REST APIs', 'Embeddings', 'RAG', 'LLMs']
   },
   agri: {
     category: 'Deep learning · Computer vision',
@@ -84,8 +78,7 @@ const projectData = {
       ['Application integration', 'Flask REST APIs connect the inference pipeline with a React interface and MongoDB-backed functionality.'],
       ['Advisory support', 'Chatbot and multilingual functionality help make the application accessible to users speaking regional languages.']
     ],
-    stack: ['Python', 'CNN', 'Vision Transformer', 'Flask', 'React', 'MongoDB'],
-    links: [['Backend repository', 'https://github.com/Hemanth-bs/Agriculens'], ['Frontend repository', 'https://github.com/Hemanth-bs/agriculens-frontend']]
+    stack: ['Python', 'CNN', 'Vision Transformer', 'Flask', 'React', 'MongoDB']
   }
 };
 
@@ -93,7 +86,6 @@ const dialog = document.querySelector('#project-dialog');
 const dialogTitle = document.querySelector('#dialog-title');
 const dialogCategory = document.querySelector('#dialog-category');
 const dialogContent = document.querySelector('#dialog-content');
-const dialogLinks = document.querySelector('#dialog-links');
 const dialogClose = document.querySelector('#dialog-close');
 let dialogTrigger = null;
 function el(tag, text, className) {
@@ -121,14 +113,6 @@ function openProject(key, trigger) {
   data.stack.forEach(tech => tags.append(el('span', tech)));
   technologies.append(tags);
   dialogContent.append(technologies);
-  dialogLinks.replaceChildren();
-  data.links.forEach(([label, url], index) => {
-    const link = el('a', `${label} ↗`, `button ${index === 0 ? 'primary' : 'secondary'} small`);
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    dialogLinks.append(link);
-  });
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
   dialogClose.focus();

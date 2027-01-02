@@ -24,6 +24,6 @@ The website is static HTML/CSS/JavaScript, compatible with the existing Vercel d
 - `assets/favicon.ico`: portfolio favicon
 - `robots.txt` and `sitemap.xml`: basic search engine metadata
 
-The site intentionally excludes live project demo links. All three project case studies use the same full-width desktop layout and stack on smaller screens. The project illustrations are conceptual architecture diagrams, not application screenshots or claims of live service availability. Repository buttons link to project-specific source code. The original photo is unchanged and the resume is the latest supplied PDF.
+The site intentionally excludes live project demo links. All three project case studies use the same full-width desktop layout and stack on smaller screens. The project illustrations are conceptual architecture diagrams, not application screenshots or claims of live service availability. Project cards and case-study dialogs intentionally exclude direct source-code links. The personal GitHub profile link remains available. The original photo is unchanged and the resume is the latest supplied PDF.
 
 Before publishing, review the student/graduation wording, any new research status, academic dates, and the resume against your latest official details. The manuscript is described as accepted, not published.
